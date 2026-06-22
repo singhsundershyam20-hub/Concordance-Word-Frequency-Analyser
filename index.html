@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="A premium, highly interactive Word and Character Frequency Analyser. Clean punctuation, ignore stop words, visualize top keywords, and export your stats.">
+    <title>Concordance | Word Frequency Analyser</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="glass-bg-glow"></div>
+
+    <div class="app-container" id="appContainer">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="header-title-container">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 6H20M4 12H20M4 18H13" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M17 15L20 18L17 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h1>Concordance</h1>
+                    <span class="badge">v1.0</span>
+                </div>
+                <p class="subtitle">Classical Text Analytics & Word Frequency</p>
+            </div>
+            <div class="header-actions">
+                <button id="themeToggleBtn" class="icon-btn" aria-label="Toggle dark and light mode">
+                    <!-- Sun Icon -->
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" />
+                        <path
+                            d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <!-- Moon Icon -->
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content Grid -->
+        <main class="dashboard-grid">
+
+            <!-- Left Side: Inputs & Configuration -->
+            <section class="grid-left">
+                <!-- Text Input Panel -->
+                <div class="card editor-card">
+                    <div class="card-header">
+                        <div class="live-counter">
+                            <span id="liveWordCount">0</span><span id="wordLimitText">/250</span> words | <span
+                                id="liveCharCount">0</span> chars
+                            <span class="limit-divider">|</span>
+                            <button id="playDinoTrigger" class="text-btn-link" type="button">Play Dino to increase
+                                limit</button>
+                        </div>
+                    </div>
+                    <div class="editor-container">
+                        <textarea id="textInput" placeholder="Paste your text here to begin analysis..."
+                            autofocus></textarea>
+                        <button id="clearTextBtn" class="clear-btn" aria-label="Clear Text">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Drop Zone / Local Upload -->
+                    <div id="dropZone" class="drop-zone">
+                        <svg class="drop-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        <div class="drop-zone-text">
+                            Drag & drop a text file here or <span id="browseBtn" class="browse-link">browse local</span>
+                        </div>
+                        <input type="file" id="fileUploadInput" accept=".txt,.md,.csv,.json,.html,.css,.js"
+                            style="display: none;">
+                    </div>
+
+                    <!-- Control Settings Panel -->
+                    <div class="settings-panel">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label for="ignoreStopWordsToggle" class="setting-title">Filter Stop Words</label>
+                                <span class="setting-desc">Excludes common words (the, is, an, etc.)</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="ignoreStopWordsToggle" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label for="caseSensitiveToggle" class="setting-title">Case Sensitive</label>
+                                <span class="setting-desc">Distinguish 'Apple' from 'apple'</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="caseSensitiveToggle">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Action Trigger -->
+                    <button id="analyzeBtn" class="primary-btn">
+                        <span>Initiate Analysing</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Side: Analytics Results -->
+            <section class="grid-right">
+
+                <!-- Metrics Bar -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-label">Total Words</span>
+                        <span id="metricTotalWords" class="metric-val">0</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Unique Words</span>
+                        <span id="metricUniqueWords" class="metric-val">0</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Avg Word Length</span>
+                        <span id="metricAvgLen" class="metric-val">0<small>chars</small></span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Reading Time</span>
+                        <span id="metricReadingTime" class="metric-val">0 minutes</span>
+                    </div>
+                </div>
+
+                <!-- Tabs & Visualization Area -->
+                <div class="card results-card">
+                    <div class="results-header">
+                        <div class="tab-buttons">
+                            <button id="tabWordFreq" class="tab-btn active">Word Frequency</button>
+                            <button id="tabCharFreq" class="tab-btn">Character Density</button>
+                            <button id="tabTextDetails" class="tab-btn">Detailed Metrics</button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content">
+                        <!-- Word Frequency View -->
+                        <div id="wordFreqContent" class="tab-pane active">
+                            <div class="search-bar-container">
+                                <input type="text" id="wordSearchInput" placeholder="Search processed words...">
+                                <span class="search-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div class="table-wrapper">
+                                <table id="wordFreqTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Word</th>
+                                            <th>Count</th>
+                                            <th>Relative Frequency</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="wordFreqBody">
+                                        <tr class="empty-state">
+                                            <td colspan="3">Enter text and begin Concarding!!</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Character Frequency View -->
+                        <div id="charFreqContent" class="tab-pane">
+                            <div class="table-wrapper">
+                                <table id="charFreqTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Character</th>
+                                            <th>Count</th>
+                                            <th>Relative Frequency</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="charFreqBody">
+                                        <tr class="empty-state">
+                                            <td colspan="3">Enter some text and click Analyze to view character density.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Text Metrics -->
+                        <div id="textDetailsContent" class="tab-pane">
+                            <div class="detailed-metrics-grid">
+                                <div class="detail-item">
+                                    <span class="detail-name">Total Sentences</span>
+                                    <span id="detailSentences" class="detail-value">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-name">Characters (with spaces)</span>
+                                    <span id="detailCharsSpaces" class="detail-value">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-name">Characters (no spaces)</span>
+                                    <span id="detailCharsNoSpaces" class="detail-value">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-name">Longest Word</span>
+                                    <span id="detailLongestWord" class="detail-value">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-name">Shortest Word</span>
+                                    <span id="detailShortestWord" class="detail-value">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- Dino Game Modal -->
+    <div id="dinoModal" class="modal-overlay">
+        <div class="modal-card dino-card">
+            <div class="modal-header">
+                <div class="modal-title-wrapper">
+                    <h3>Word Limit Increaser</h3>
+                </div>
+                <button id="closeDinoModalBtn" class="close-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body dino-modal-body">
+                <p class="modal-desc">Jump over obstacles. Your final score becomes your new word limit!</p>
+                <div class="canvas-container">
+                    <canvas id="dinoCanvas" width="500" height="180"></canvas>
+                </div>
+                <div class="modal-footer">
+                    <button id="restartDinoBtn" class="secondary-btn">Restart Game</button>
+                    <button id="closeDinoGameBtn" class="primary-btn">Save & Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Offline Fullscreen Overlay -->
+        <div id="offlineOverlay" class="offline-overlay hidden">
+            <div class="offline-content">
+                <div class="offline-header">
+                    <h2>Connection Offline</h2>
+                    <p class="offline-subtitle">Please check your internet connection. Concordance is currently locked.
+                    </p>
+                </div>
+                <div class="dino-offline-wrapper">
+                    <p class="modal-desc">Play Word Limit Increaser to increase your word limit while you wait!</p>
+                    <div class="canvas-container">
+                        <canvas id="offlineDinoCanvas" width="500" height="180"></canvas>
+                    </div>
+                    <div class="offline-instructions">Press <strong>Space / ↑</strong> to Start & Jump, and
+                        <strong>↓</strong> to Duck.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="app.js"></script>
+</body>
+
+</html>
