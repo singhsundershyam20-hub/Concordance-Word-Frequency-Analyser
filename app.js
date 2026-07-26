@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // --- API Calls & Data Rendering ---
-    async function performAnalysis() {
+    function performAnalysis() {
         gameAudio.playClick(1.1);
         const text = textInput.value;
         if (!text.trim()) {
@@ -159,23 +159,12 @@ document.addEventListener('DOMContentLoaded', () => {
         analyzeBtn.querySelector('span').textContent = 'Analyzing...';
 
         try {
-            const response = await fetch('/api/analyze', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    text: text,
-                    ignoreStopWords: ignoreStopWordsToggle.checked,
-                    caseSensitive: caseSensitiveToggle.checked
-                })
-            });
-
-            if (!response.ok) {
-                throw new Error('Analysis request failed.');
-            }
-
-            const data = await response.json();
+            const data = analyzeText(
+                text,
+                caseSensitiveToggle.checked,
+                ignoreStopWordsToggle.checked
+            );
+            
             currentAnalysisData = data;
             filteredWordFrequencies = data.wordFrequencies;
 
@@ -187,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         } catch (error) {
             console.error('Error analyzing text:', error);
-            alert('Oops! Something went wrong while communicating with the analysis server.');
+            alert('Oops! Something went wrong while analyzing the text.');
         } finally {
             analyzeBtn.disabled = false;
             analyzeBtn.querySelector('span').textContent = 'Analyse Text';
