@@ -5,6 +5,8 @@
 
 Concordance is a browser-based text analytics tool that provides real-time word frequency analysis, character density mapping, and reading metrics — all powered by a lightweight, dependency-free Python backend.
 
+Live site link: https://singhsundershyam20-hub.github.io/Concordance-Word-Frequency-Analyser/
+
 ---
 
 ## Features
